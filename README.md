@@ -18,9 +18,9 @@ OutreachFlow solves a core B2B outbound problem: automated outreach tools often 
 
 ## 2. System Architecture Overview
 
-![OutreachFlow System Architecture](./docs/architecture/system-architecture.svg)
+![OutreachFlow System Architecture Overview](./docs/architecture/outreachflow_system_architecture.png)
 
-Explore the full suite of source-backed interactive HTML & SVG diagrams generated with [Archify](https://github.com/tt-a1i/archify) in [`docs/architecture/`](./docs/architecture/README.md).
+Explore the interactive HTML architecture diagrams generated with [Archify](https://github.com/tt-a1i/archify) in [`docs/architecture/`](./docs/architecture/README.md).
 
 ---
 
@@ -60,18 +60,18 @@ Every factual claim in an AI-generated draft is mapped to a verified `source_url
 
 ---
 
-## 6. Architecture
+## 6. End-to-End GTM Workflow
 
-![OutreachFlow System Architecture](./docs/architecture/system-architecture.svg)
+![OutreachFlow End-to-End GTM Workflow](./docs/architecture/outreachflow_gtm_workflow.png)
 
-Explore the full suite of source-backed interactive HTML & SVG diagrams generated with [Archify](https://github.com/tt-a1i/archify) in [`docs/architecture/`](./docs/architecture/README.md):
+Explore the full suite of interactive HTML diagrams in [`docs/architecture/`](./docs/architecture/README.md):
 
-- [System Architecture](./docs/architecture/system-architecture.svg) ([Interactive HTML](./docs/architecture/system-architecture.html))
-- [End-to-End GTM Workflow](./docs/architecture/workflow.svg) ([Interactive HTML](./docs/architecture/workflow.html))
-- [AI Research & Personalization Flow](./docs/architecture/ai-pipeline.svg) ([Interactive HTML](./docs/architecture/ai-pipeline.html))
-- [Human Approval & Delivery Flow](./docs/architecture/delivery-flow.svg) ([Interactive HTML](./docs/architecture/delivery-flow.html))
-- [External Integration Architecture](./docs/architecture/integrations.svg) ([Interactive HTML](./docs/architecture/integrations.html))
-- [Security Boundaries & Trust Model](./docs/architecture/security-boundaries.svg) ([Interactive HTML](./docs/architecture/security-boundaries.html))
+- [System Architecture](./docs/architecture/system-architecture.html)
+- [End-to-End GTM Workflow](./docs/architecture/workflow.html)
+- [AI Research & Personalization Flow](./docs/architecture/ai-pipeline.html)
+- [Human Approval & Delivery Flow](./docs/architecture/delivery-flow.html)
+- [External Integration Architecture](./docs/architecture/integrations.html)
+- [Security Boundaries & Trust Model](./docs/architecture/security-boundaries.html)
 
 ---
 
