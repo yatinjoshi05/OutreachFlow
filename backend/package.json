@@ -1,0 +1,12 @@
+{
+  "name": "outreachflow-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check src/index.ts && node --check src/server.ts && node --check src/db.ts && node --check src/errors.ts && node --check src/services/context.ts && node --check src/services/validator.ts && node --check src/services/research.ts && node --check src/services/openai.ts && node --check src/services/ai.ts && node --check src/services/gmail.ts && node --check src/services/hubspot.ts && node --check src/services/pipeline.ts",
+    "start": "node src/index.ts",
+    "dev": "node --watch src/index.ts",
+    "test": "node --test tests/pipeline.test.ts tests/research_openai.test.ts tests/integrations.test.ts tests/ai_provider.test.ts tests/quality_isolation.test.ts"
+  }
+}

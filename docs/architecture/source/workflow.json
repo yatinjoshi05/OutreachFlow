@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "OutreachFlow — End-to-End GTM Workflow",
+    "quality_profile": "showcase",
+    "output": "docs/architecture/workflow.html"
+  },
+  "lanes": [
+    { "id": "ui", "label": "Reviewer UI" },
+    { "id": "pipeline", "label": "Backend Pipeline" },
+    { "id": "gate", "label": "Validation & Approval", "variant": "exception" },
+    { "id": "external", "label": "External Integrations" }
+  ],
+  "phases": [
+    { "id": "intake", "label": "1. Intake + Research", "fromCol": 0, "toCol": 1 },
+    { "id": "drafting", "label": "2. AI + Evidence", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "delivery", "label": "3. Approve + Sync", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["prospect", "research", "personalize", "evidence", "approve", "deliver", "crm"],
+  "nodes": [
+    { "id": "prospect", "lane": "ui", "col": 0, "type": "frontend", "label": "Prospect Intake", "sublabel": "name, role, URL" },
+    { "id": "research", "lane": "pipeline", "col": 1, "type": "security", "label": "Company Research", "sublabel": "SSRF-safe multi-page", "tag": "source_urls" },
+    { "id": "personalize", "lane": "pipeline", "col": 2, "type": "backend", "label": "AI Personalization", "sublabel": "NVIDIA NIM JSON" },
+    { "id": "evidence", "lane": "gate", "col": 3, "type": "security", "label": "Evidence + Validator", "sublabel": "claim_evidence_map", "tag": "blocks leaks" },
+    { "id": "approve", "lane": "gate", "col": 4, "type": "security", "label": "Human Approval", "sublabel": "Approve or Reject", "tag": "409 guard" },
+    { "id": "deliver", "lane": "external", "col": 4, "type": "cloud", "label": "Email Delivery", "sublabel": "Gmail OAuth2 / n8n" },
+    { "id": "crm", "lane": "external", "col": 5, "type": "cloud", "label": "HubSpot Sync", "sublabel": "contact upsert" },
+    { "id": "audit", "lane": "pipeline", "col": 5, "type": "database", "label": "Activity Log", "sublabel": "SQLite audit trail" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "prospect", "to": "research", "label": "POST /research" },
+    { "id": "e2", "from": "research", "to": "personalize", "label": "POST /draft", "variant": "emphasis" },
+    { "id": "e3", "from": "personalize", "to": "evidence", "label": "map claims", "variant": "emphasis" },
+    { "id": "e4", "from": "evidence", "to": "approve", "label": "POST /validate", "variant": "security" },
+    { "id": "e5", "from": "approve", "to": "deliver", "label": "POST /send", "variant": "emphasis" },
+    { "id": "e6", "from": "deliver", "to": "crm", "label": "sync contact", "variant": "dashed" },
+    { "id": "e7", "from": "deliver", "to": "audit", "label": "log status", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Grounded Pipeline", "items": ["Research runs multi-page SSRF-safe extraction before drafting", "Every claim is tagged as verified_fact, supplied_prospect_field, or hypothesis"] },
+    { "dot": "rose", "title": "Mandatory Control", "items": ["Unapproved or duplicate sends are rejected with HTTP 409", "Failed deliveries record status = failed and never mark as sent"] }
+  ]
+}

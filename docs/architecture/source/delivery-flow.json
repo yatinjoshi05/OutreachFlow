@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "OutreachFlow — Human Approval & Delivery Flow",
+    "output": "docs/architecture/delivery-flow.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "draft", "type": "database", "label": "Email Draft", "sublabel": "pending_review", "pos": [40, 220], "size": [140, 62] },
+    { "id": "val", "type": "security", "label": "Quality Validator", "sublabel": "Placeholder + leak", "pos": [250, 220], "size": [150, 62] },
+    { "id": "reject", "type": "external", "label": "Rejected", "sublabel": "Audit reason", "pos": [250, 60], "size": [150, 58] },
+    { "id": "approve", "type": "security", "label": "Human Approval", "sublabel": "approval_events", "pos": [470, 220], "size": [150, 62], "tag": "409 guard" },
+    { "id": "idem", "type": "security", "label": "Dispatch Guards", "sublabel": "Idempotency + list", "pos": [690, 220], "size": [154, 62] },
+    { "id": "provider", "type": "cloud", "label": "Gmail / n8n", "sublabel": "Send attempt", "pos": [910, 140], "size": [146, 60] },
+    { "id": "failed", "type": "database", "label": "Failed (502)", "sublabel": "Never marked sent", "pos": [910, 300], "size": [146, 60] }
+  ],
+  "connections": [
+    { "id": "d1", "from": "draft", "to": "val", "label": "POST /validate", "variant": "default" },
+    { "id": "d2", "from": "val", "to": "reject", "label": "reject", "fromSide": "top", "toSide": "bottom", "variant": "dashed" },
+    { "id": "d3", "from": "val", "to": "approve", "label": "approve", "variant": "emphasis" },
+    { "id": "d4", "from": "approve", "to": "idem", "label": "POST /send", "variant": "security" },
+    { "id": "d5", "from": "idem", "to": "provider", "label": "sending", "variant": "emphasis" },
+    { "id": "d6", "from": "idem", "to": "failed", "label": "error", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Fail-Safe Delivery", "items": ["Unapproved, suppressed, or duplicate sends return HTTP 409", "Provider or webhook failures transition to failed, never sent"] },
+    { "dot": "emerald", "title": "Recipient Safety", "items": ["Gmail OAuth2 enforces OUTREACHFLOW_ALLOWED_TEST_RECIPIENTS", "Records provider_message_id and accepted_by_provider"] }
+  ]
+}

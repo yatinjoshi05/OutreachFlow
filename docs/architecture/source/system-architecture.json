@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "OutreachFlow — System Architecture",
+    "output": "docs/architecture/system-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "user", "type": "external", "label": "GTM Reviewer", "sublabel": "Browser UI", "pos": [40, 260], "size": [128, 62] },
+    { "id": "frontend", "type": "frontend", "label": "React 19 + Vite", "sublabel": "Dashboard :5173", "pos": [240, 260], "size": [146, 62] },
+    { "id": "api", "type": "backend", "label": "Node.js 24 API", "sublabel": "REST Server :4000", "pos": [470, 260], "size": [150, 62] },
+    { "id": "sqlite", "type": "database", "label": "SQLite DB", "sublabel": "node:sqlite local", "pos": [470, 420], "size": [150, 62] },
+    { "id": "research", "type": "security", "label": "Research Engine", "sublabel": "SSRF-safe fetch", "pos": [470, 90], "size": [150, 64], "tag": "IP + DNS guard" },
+    { "id": "ai", "type": "backend", "label": "AI + Validator", "sublabel": "Context isolation", "pos": [710, 260], "size": [156, 64], "tag": "Evidence map" },
+    { "id": "nvidia", "type": "cloud", "label": "NVIDIA NIM", "sublabel": "nemotron-3.5-bolt", "pos": [950, 120], "size": [150, 60] },
+    { "id": "openai", "type": "cloud", "label": "OpenAI API", "sublabel": "Optional fallback", "pos": [950, 210], "size": [150, 60] },
+    { "id": "gmail", "type": "cloud", "label": "Gmail API", "sublabel": "OAuth2 + allowlist", "pos": [950, 310], "size": [150, 60] },
+    { "id": "n8n", "type": "cloud", "label": "n8n Webhook", "sublabel": "Workflow trigger", "pos": [950, 400], "size": [150, 60] },
+    { "id": "hubspot", "type": "cloud", "label": "HubSpot CRM", "sublabel": "v3 contact upsert", "pos": [950, 490], "size": [150, 60] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Local Single-User Runtime (127.0.0.1)", "wraps": ["frontend", "api", "sqlite", "research", "ai"] }
+  ],
+  "connections": [
+    { "id": "user-fe", "from": "user", "to": "frontend", "label": "HTTP", "variant": "emphasis" },
+    { "id": "fe-api", "from": "frontend", "to": "api", "label": "/api/* proxy", "variant": "emphasis" },
+    { "id": "api-res", "from": "api", "to": "research", "label": "research", "fromSide": "top", "toSide": "bottom" },
+    { "id": "api-db", "from": "api", "to": "sqlite", "label": "SQLite R/W", "fromSide": "bottom", "toSide": "top" },
+    { "id": "api-ai", "from": "api", "to": "ai", "label": "draft + check", "variant": "emphasis" },
+    { "id": "ai-nim", "from": "ai", "to": "nvidia", "label": "HTTPS", "variant": "emphasis" },
+    { "id": "ai-oai", "from": "ai", "to": "openai", "label": "fallback", "variant": "dashed" },
+    { "id": "api-gmail", "from": "api", "to": "gmail", "label": "send", "variant": "security" },
+    { "id": "api-n8n", "from": "api", "to": "n8n", "label": "webhook", "variant": "dashed" },
+    { "id": "api-hs", "from": "api", "to": "hubspot", "label": "CRM sync", "variant": "default" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Core Runtime", "items": ["React 19 + Vite (:5173) proxies /api/* to Node 24 (:4000)", "Local SQLite stores prospects, research, drafts, and audit logs"] },
+    { "dot": "emerald", "title": "AI & Safety", "items": ["Research blocks private IPs and inspects public subpages", "Context isolation + validator block leaks and placeholders"] },
+    { "dot": "rose", "title": "Scope Note", "items": ["Single-user local MVP without multi-tenant auth", "Delivery is strictly gated behind human approval (HTTP 409)"] }
+  ]
+}

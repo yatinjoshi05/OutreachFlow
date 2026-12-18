@@ -1,0 +1,44 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local SQLite Databases & Runtime Logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+logs/
+*.log
+
+# Local Marketing, Screenshots, Infographics & Browser Profiles (never publish media/recordings)
+assets/
+docs/screenshots/
+marketing/
+*.mp4
+*.gif
+
+# Local Workspace Audit & PentAGI Reports (kept local)
+PENTAGI_*.md
+OUTREACHFLOW_FORENSIC_AUDIT.md
+OUTREACHFLOW_LIVE_INTEGRATION_REPORT.md
+OUTREACHFLOW_PROVIDER_MIGRATION_REPORT.md
+OUTREACHFLOW_SECURITY_ASSESSMENT.md
+OUTREACHFLOW_FINAL_AUDIT.md
+OUTREACHFLOW_DEMO_VERIFICATION.md
+OUTREACHFLOW_DEMO_PACKAGE.md
+docs/EXECUTION_REPORT.md
+DEMO_SCRIPT.md
+OUTREACHFLOW_FINAL_ACCEPTANCE_REPORT.md

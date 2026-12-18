@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "OutreachFlow — Security Boundaries & Trust Model",
+    "output": "docs/architecture/security-boundaries.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "client", "type": "external", "label": "Local Browser", "sublabel": "No user login", "pos": [40, 220], "size": [140, 62] },
+    { "id": "api", "type": "backend", "label": "REST Server :4000", "sublabel": "Wildcard CORS", "pos": [260, 220], "size": [156, 64], "tag": "Single-user MVP" },
+    { "id": "ssrf", "type": "security", "label": "SSRF + DNS Guard", "sublabel": "Blocks private IPs", "pos": [500, 90], "size": [156, 62] },
+    { "id": "iso", "type": "security", "label": "Context + Validator", "sublabel": "Scrubs & gates", "pos": [500, 220], "size": [156, 62] },
+    { "id": "webhook", "type": "external", "label": "Provider Webhook", "sublabel": "No HMAC secret", "pos": [500, 350], "size": [156, 62] },
+    { "id": "db", "type": "database", "label": "Local SQLite", "sublabel": "Git-ignored .db", "pos": [260, 370], "size": [156, 60] }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "Implemented Controls (Local MVP)", "wraps": ["ssrf", "iso"] }
+  ],
+  "connections": [
+    { "id": "s1", "from": "client", "to": "api", "label": "HTTP (no auth)", "variant": "default" },
+    { "id": "s2", "from": "api", "to": "ssrf", "label": "public HTTP/S", "variant": "security" },
+    { "id": "s3", "from": "api", "to": "iso", "label": "409 + 400 guards", "variant": "security" },
+    { "id": "s4", "from": "api", "to": "db", "label": "parameterized SQL", "fromSide": "bottom", "toSide": "top", "variant": "emphasis" },
+    { "id": "s5", "from": "webhook", "to": "api", "label": "POST /events", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Implemented Controls", "items": ["SSRF IP/DNS blocking + max 3 redirects + 256 KB cap", "3-way context isolation, placeholder blocking, 409 approval/idempotency guards"] },
+    { "dot": "rose", "title": "Known MVP Limitations", "items": ["No multi-user auth, RBAC, rate limiting, or security headers", "Wildcard CORS and unauthenticated /api/events/provider callback"] }
+  ]
+}
