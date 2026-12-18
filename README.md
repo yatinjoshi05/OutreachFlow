@@ -64,14 +64,25 @@ Every factual claim in an AI-generated draft is mapped to a verified `source_url
 
 ![OutreachFlow End-to-End GTM Workflow](./docs/architecture/outreachflow_gtm_workflow.png)
 
-Explore the full suite of interactive HTML diagrams in [`docs/architecture/`](./docs/architecture/README.md):
+---
 
-- [System Architecture](./docs/architecture/system-architecture.html)
-- [End-to-End GTM Workflow](./docs/architecture/workflow.html)
-- [AI Research & Personalization Flow](./docs/architecture/ai-pipeline.html)
-- [Human Approval & Delivery Flow](./docs/architecture/delivery-flow.html)
-- [External Integration Architecture](./docs/architecture/integrations.html)
-- [Security Boundaries & Trust Model](./docs/architecture/security-boundaries.html)
+## Interactive Architecture Suite (Powered by Archify 3.2.0)
+
+Every architectural view in this project has been compiled, verified, and audited using the [Archify 3.2.0](https://github.com/tt-a1i/archify) engine, passing all 4 gates (**validate**, **deliver**, **check**, and headless **browser-check**) with **0 errors and 0 diagnostics**.
+
+👉 **[Launch the Unified Interactive Architecture Hub](https://yatinjoshi05.github.io/OutreachFlow/)**  
+*(Live Interactive Web Application — Deployed on GitHub Pages; repository entrypoint: [`docs/architecture/index.html`](./docs/architecture/index.html))*
+
+| View | Artifact | Type | Description |
+| :--- | :--- | :--- | :--- |
+| **Master Map** | [outreachflow-master.html](https://yatinjoshi05.github.io/OutreachFlow/outreachflow-master.html) | `architecture` | Complete system topology across React UI, Node API, SQLite, and external providers. |
+| **View A** | [outreachflow-workflow.html](https://yatinjoshi05.github.io/OutreachFlow/outreachflow-workflow.html) | `workflow` | End-to-end GTM workflow from prospect intake to approval, delivery, and HubSpot sync. |
+| **View B** | [outreachflow-dataflow.html](https://yatinjoshi05.github.io/OutreachFlow/outreachflow-dataflow.html) | `dataflow` | AI research and evidence lineage separating user-supplied fields, observed facts, and claims. |
+| **View C** | [outreachflow-lifecycle.html](https://yatinjoshi05.github.io/OutreachFlow/outreachflow-lifecycle.html) | `lifecycle` | Approval and delivery lifecycle with 409 gates, idempotency, and failure handling. |
+| **View D** | [outreachflow-integrations.html](https://yatinjoshi05.github.io/OutreachFlow/outreachflow-integrations.html) | `integration` | External service connections for NVIDIA NIM, OpenAI fallback, Gmail OAuth2, n8n, HubSpot, and SQLite. |
+| **View E** | [outreachflow-security.html](https://yatinjoshi05.github.io/OutreachFlow/outreachflow-security.html) | `security` | Implemented SSRF/DNS/context/approval boundaries and disclosed single-user MVP limitations. |
+
+All diagrams are generated directly from the verified OutreachFlow codebase (`frontend/`, `backend/`, `database/`, `n8n/`). Editable Archify source specifications and gate receipts are stored in [`docs/architecture/source/`](./docs/architecture/source/) and [`docs/architecture/README.md`](./docs/architecture/README.md).
 
 ---
 

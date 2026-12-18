@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "42fe7e2e-e35d-429e-aa3d-1974cac1cc58",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\mini project\\outreachflow\\docs\\architecture\\source\\outreachflow-security.json",
+  "output": "D:\\mini project\\outreachflow\\docs\\architecture\\outreachflow-security.html",
+  "specification": {
+    "sha256": "887c71fb648ffd3f9131b334070d227d501e0677d5b0f7454ade1855ae84a91c",
+    "bytes": 2222
+  },
+  "artifact": {
+    "sha256": "b9427eb552f50c3c0d308fa6b8e3e9eb6fa5d2d3619060860d54a3aa295812e4",
+    "bytes": 837655
+  }
+}

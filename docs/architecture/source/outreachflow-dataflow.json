@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "OutreachFlow — AI Research & Evidence Dataflow",
+    "output": "docs/architecture/outreachflow-dataflow.html",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    { "label": "Inputs" },
+    { "label": "Research" },
+    { "label": "Isolate" },
+    { "label": "Generate" },
+    { "label": "Validate" }
+  ],
+  "nodes": [
+    { "id": "prospect", "type": "frontend", "label": "Prospect Fields", "sublabel": "user-supplied", "stage": 0, "row": 0, "tag": "unverified" },
+    { "id": "website", "type": "cloud", "label": "Public Website", "sublabel": "home + subpages", "stage": 0, "row": 2, "tag": "HTTP/S" },
+    { "id": "ssrf", "type": "security", "label": "SSRF Fetcher", "sublabel": "IP + DNS guard", "stage": 1, "row": 2, "tag": "max 3 hops" },
+    { "id": "notes", "type": "database", "label": "Research Notes", "sublabel": "facts + signals", "stage": 2, "row": 2, "tag": "source_urls" },
+    { "id": "context", "type": "security", "label": "Context Isolation", "sublabel": "3-way split", "stage": 2, "row": 0, "tag": "scrubs leaks" },
+    { "id": "nvidia", "type": "cloud", "label": "NVIDIA NIM", "sublabel": "structured JSON", "stage": 3, "row": 1, "tag": "draft" },
+    { "id": "evmap", "type": "backend", "label": "Evidence Map", "sublabel": "claim provenance", "stage": 4, "row": 0, "tag": "attributed" },
+    { "id": "validator", "type": "security", "label": "Quality Validator", "sublabel": "pre-approval gate", "stage": 4, "row": 2, "tag": "blocks tags" }
+  ],
+  "flows": [
+    { "id": "f1", "from": "prospect", "to": "context", "label": "supplied fields", "classification": "user-supplied", "variant": "default" },
+    { "id": "f2", "from": "website", "to": "ssrf", "label": "public HTML", "classification": "external", "variant": "security" },
+    { "id": "f3", "from": "ssrf", "to": "notes", "label": "observed facts", "classification": "source_urls", "variant": "emphasis" },
+    { "id": "f4", "from": "notes", "to": "context", "label": "verified context", "classification": "grounded", "variant": "emphasis" },
+    { "id": "f5", "from": "context", "to": "nvidia", "label": "isolated prompt", "classification": "no internals", "variant": "security" },
+    { "id": "f6", "from": "nvidia", "to": "evmap", "label": "claims JSON", "classification": "attributed", "variant": "emphasis" },
+    { "id": "f7", "from": "nvidia", "to": "validator", "label": "draft body", "classification": "checked", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Fact vs User-Supplied", "items": ["Website extractions carry explicit [source: url] citations", "Prospect role/company fields remain labeled supplied_prospect_field"] },
+    { "dot": "rose", "title": "Leak & Placeholder Guard", "items": ["context.ts strips internal stack terms before LLM invocation", "validator.ts blocks [Your Name] placeholders and unverified claims"] }
+  ]
+}

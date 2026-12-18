@@ -4,7 +4,7 @@
   "meta": {
     "title": "OutreachFlow — End-to-End GTM Workflow",
     "quality_profile": "showcase",
-    "output": "docs/architecture/workflow.html"
+    "output": "docs/architecture/outreachflow-workflow.html"
   },
   "lanes": [
     { "id": "ui", "label": "Reviewer UI" },

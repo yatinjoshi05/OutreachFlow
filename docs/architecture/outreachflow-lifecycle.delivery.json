@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5eac4402-266a-430a-bbda-38db7680e523",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\mini project\\outreachflow\\docs\\architecture\\source\\outreachflow-lifecycle.json",
+  "output": "D:\\mini project\\outreachflow\\docs\\architecture\\outreachflow-lifecycle.html",
+  "specification": {
+    "sha256": "3ec9514ba12873e20b0431137fe64a4f663324aa0dee99c2e8bd1b47725f4f17",
+    "bytes": 2607
+  },
+  "artifact": {
+    "sha256": "307a6603c02c11447b34a1a37180fa163320338dffc082791aadf3f0f454000a",
+    "bytes": 840889
+  }
+}

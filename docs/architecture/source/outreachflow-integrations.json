@@ -2,12 +2,13 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "OutreachFlow — External Integration Architecture",
-    "output": "docs/architecture/integrations.html",
+    "title": "OutreachFlow — Integration Architecture",
+    "output": "docs/architecture/outreachflow-integrations.html",
     "quality_profile": "showcase"
   },
   "components": [
-    { "id": "core", "type": "backend", "label": "OutreachFlow API", "sublabel": "Node.js 24 + SQLite", "pos": [40, 220], "size": [160, 66] },
+    { "id": "core", "type": "backend", "label": "OutreachFlow API", "sublabel": "Node.js 24", "pos": [40, 220], "size": [154, 64] },
+    { "id": "sqlite", "type": "database", "label": "SQLite Store", "sublabel": "node:sqlite local", "pos": [40, 390], "size": [154, 60] },
     { "id": "ai", "type": "backend", "label": "AI Adapter (ai.ts)", "sublabel": "Provider-agnostic", "pos": [290, 90], "size": [156, 62] },
     { "id": "nim", "type": "cloud", "label": "NVIDIA NIM", "sublabel": "integrate.api.nvidia", "pos": [540, 50], "size": [160, 58] },
     { "id": "oai", "type": "cloud", "label": "OpenAI (Fallback)", "sublabel": "gpt-4o-mini", "pos": [540, 140], "size": [160, 58] },
@@ -16,6 +17,7 @@
     { "id": "hs", "type": "cloud", "label": "HubSpot CRM v3", "sublabel": "Service key upsert", "pos": [290, 420], "size": [156, 62] }
   ],
   "connections": [
+    { "id": "c-db", "from": "core", "to": "sqlite", "label": "persist state", "fromSide": "bottom", "toSide": "top", "variant": "emphasis" },
     { "id": "i1", "from": "core", "to": "ai", "label": "prompt JSON", "variant": "emphasis" },
     { "id": "i2", "from": "ai", "to": "nim", "label": "AI_PROVIDER=nvidia", "variant": "emphasis" },
     { "id": "i3", "from": "ai", "to": "oai", "label": "AI_PROVIDER=openai", "variant": "dashed" },

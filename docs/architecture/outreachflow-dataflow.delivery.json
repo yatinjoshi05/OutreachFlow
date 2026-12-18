@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "da27fc81-69dc-474b-8cdc-053b47766c90",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "D:\\mini project\\outreachflow\\docs\\architecture\\source\\outreachflow-dataflow.json",
+  "output": "D:\\mini project\\outreachflow\\docs\\architecture\\outreachflow-dataflow.html",
+  "specification": {
+    "sha256": "118e7988a030255bb8f6f294b8d7c18e64ec1d0c9e8992da26f2724dd386dd0a",
+    "bytes": 2946
+  },
+  "artifact": {
+    "sha256": "b711a40880ac990a6548278acb2a52aa516c6d47ab3e51c8ff500d511d7a3185",
+    "bytes": 837869
+  }
+}

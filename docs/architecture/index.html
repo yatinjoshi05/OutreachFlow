@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutreachFlow — Interactive Architecture Suite (Archify 3.2.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #101726;
+      --surface-border: #1e293b;
+      --surface-card: #0d1322;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.15);
+      --indigo: #818cf8;
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.15);
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(180deg, rgba(16, 23, 38, 0.9) 0%, rgba(9, 13, 22, 0.96) 100%);
+      border-bottom: 1px solid var(--surface-border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 1.5rem;
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #090d16;
+      box-shadow: 0 0 14px var(--primary-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--emerald-glow);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-live::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: #162033;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border-radius: 14px;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 55%), var(--surface);
+      border: 1px solid var(--surface-border);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 72ch;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      align-content: center;
+    }
+
+    .stat-box {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .stat-box .k {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-box .v {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-card {
+      text-align: left;
+      padding: 0.85rem;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .tab-card.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, var(--surface) 100%);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .tab-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .tab-type {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      color: var(--text-muted);
+    }
+
+    .tab-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .tab-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .viewer-shell {
+      border-radius: 14px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--surface-border);
+      background: var(--surface-card);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .viewer-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .viewer-title code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+    }
+
+    .viewer-frame {
+      width: 100%;
+      height: 760px;
+      border: none;
+      display: block;
+      background: #0b1120;
+    }
+
+    .sources-panel {
+      border-radius: 12px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      padding: 1.25rem;
+    }
+
+    .sources-panel h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .source-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .source-link:hover {
+      border-color: var(--primary);
+    }
+
+    .source-link code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1120px) {
+      .hero { grid-template-columns: 1fr; }
+      .tabs-grid { grid-template-columns: repeat(3, 1fr); }
+      .sources-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .tabs-grid { grid-template-columns: 1fr; }
+      .sources-grid { grid-template-columns: 1fr; }
+      .viewer-frame { height: 540px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">OF</div>
+        <div class="brand-text">
+          <h1>OutreachFlow — Interactive Architecture Suite</h1>
+          <span>Powered by Archify 3.2.0 · Human-in-the-Loop GTM Automation MVP</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge-live">6/6 Views Verified · 4/4 Gates Passed</span>
+        <a class="btn" href="https://github.com/yatinjoshi05/OutreachFlow" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn btn-primary" id="openDirectLink" href="outreachflow-master.html" target="_blank" rel="noopener">Open Fullscreen View</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h2>Explore OutreachFlow's Grounded GTM Architecture</h2>
+        <p>
+          Every diagram below is compiled from OutreachFlow's actual Node.js 24, React 19, SQLite, and external integration codebases using Archify 3.2.0.
+          Switch views below to inspect the runtime topology, end-to-end workflow, AI context isolation &amp; evidence lineage, approval/delivery state machine, external integrations, and disclosed security boundaries.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="k">Runtime Stack</div>
+          <div class="v">React 19 · Node 24 · SQLite</div>
+        </div>
+        <div class="stat-box">
+          <div class="k">AI &amp; Delivery</div>
+          <div class="v">NVIDIA NIM · Gmail · n8n · HubSpot</div>
+        </div>
+        <div class="stat-box">
+          <div class="k">Archify Gates</div>
+          <div class="v">Validate · Deliver · Check · Browser</div>
+        </div>
+        <div class="stat-box">
+          <div class="k">Deployment Scope</div>
+          <div class="v">Single-User Demo MVP</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs-grid" id="viewTabs" aria-label="Architecture views"></section>
+
+    <section class="viewer-shell">
+      <div class="viewer-toolbar">
+        <div class="viewer-title">
+          <span id="activeTitle">Master Architecture Map</span>
+          <code id="activeFile">outreachflow-master.html</code>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a class="btn" id="activeSourceLink" href="source/outreachflow-master.json" target="_blank" rel="noopener">View Source JSON</a>
+          <a class="btn" id="activeReceiptLink" href="outreachflow-master.finalize-summary.json" target="_blank" rel="noopener">View Gate Receipt</a>
+        </div>
+      </div>
+      <iframe id="viewerFrame" class="viewer-frame" src="outreachflow-master.html" title="Interactive Archify Diagram"></iframe>
+    </section>
+
+    <section class="sources-panel">
+      <h3>Direct Links to All Six Interactive Views &amp; Editable Sources</h3>
+      <div class="sources-grid" id="directLinksGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const VIEWS = [
+      {
+        id: 'master',
+        kicker: 'Master Map',
+        type: 'architecture',
+        title: 'Master Architecture Map',
+        desc: 'Complete OutreachFlow system topology across React UI, Node API, SQLite, and external providers.',
+        file: 'outreachflow-master.html',
+        source: 'source/outreachflow-master.json',
+        receipt: 'outreachflow-master.finalize-summary.json'
+      },
+      {
+        id: 'workflow',
+        kicker: 'View A',
+        type: 'workflow',
+        title: 'GTM Workflow',
+        desc: 'End-to-end prospect intake, SSRF-safe research, AI draft, validation, approval, delivery, and HubSpot sync.',
+        file: 'outreachflow-workflow.html',
+        source: 'source/outreachflow-workflow.json',
+        receipt: 'outreachflow-workflow.finalize-summary.json'
+      },
+      {
+        id: 'dataflow',
+        kicker: 'View B',
+        type: 'dataflow',
+        title: 'AI Research & Evidence Dataflow',
+        desc: 'Lineage separating user-supplied fields, observed facts, context isolation, and claim evidence mapping.',
+        file: 'outreachflow-dataflow.html',
+        source: 'source/outreachflow-dataflow.json',
+        receipt: 'outreachflow-dataflow.finalize-summary.json'
+      },
+      {
+        id: 'lifecycle',
+        kicker: 'View C',
+        type: 'lifecycle',
+        title: 'Approval & Delivery Lifecycle',
+        desc: 'Draft review, quality validation, 409 approval gate, idempotency, provider ack, and failure handling.',
+        file: 'outreachflow-lifecycle.html',
+        source: 'source/outreachflow-lifecycle.json',
+        receipt: 'outreachflow-lifecycle.finalize-summary.json'
+      },
+      {
+        id: 'integrations',
+        kicker: 'View D',
+        type: 'architecture',
+        title: 'Integration Architecture',
+        desc: 'NVIDIA NIM, OpenAI fallback, Gmail OAuth2 allowlist, n8n Cloud webhook, HubSpot CRM v3, and SQLite.',
+        file: 'outreachflow-integrations.html',
+        source: 'source/outreachflow-integrations.json',
+        receipt: 'outreachflow-integrations.finalize-summary.json'
+      },
+      {
+        id: 'security',
+        kicker: 'View E',
+        type: 'architecture',
+        title: 'Security & Trust Boundaries',
+        desc: 'Implemented SSRF/DNS/context/approval guards alongside transparently disclosed single-user MVP limits.',
+        file: 'outreachflow-security.html',
+        source: 'source/outreachflow-security.json',
+        receipt: 'outreachflow-security.finalize-summary.json'
+      }
+    ];
+
+    const tabsEl = document.getElementById('viewTabs');
+    const frameEl = document.getElementById('viewerFrame');
+    const activeTitleEl = document.getElementById('activeTitle');
+    const activeFileEl = document.getElementById('activeFile');
+    const openDirectEl = document.getElementById('openDirectLink');
+    const activeSourceEl = document.getElementById('activeSourceLink');
+    const activeReceiptEl = document.getElementById('activeReceiptLink');
+    const directLinksEl = document.getElementById('directLinksGrid');
+
+    function selectView(viewId) {
+      const view = VIEWS.find(v => v.id === viewId) || VIEWS[0];
+      frameEl.src = view.file;
+      activeTitleEl.textContent = view.title;
+      activeFileEl.textContent = view.file;
+      openDirectEl.href = view.file;
+      activeSourceEl.href = view.source;
+      activeReceiptEl.href = view.receipt;
+      window.location.hash = view.id;
+
+      document.querySelectorAll('.tab-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === view.id);
+      });
+    }
+
+    VIEWS.forEach(view => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-card';
+      btn.dataset.id = view.id;
+      btn.innerHTML = `
+        <div class="tab-meta">
+          <span class="tab-kicker">${view.kicker}</span>
+          <span class="tab-type">${view.type}</span>
+        </div>
+        <div class="tab-title">${view.title}</div>
+        <div class="tab-desc">${view.desc}</div>
+      `;
+      btn.addEventListener('click', () => selectView(view.id));
+      tabsEl.appendChild(btn);
+
+      const link = document.createElement('a');
+      link.className = 'source-link';
+      link.href = view.file;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.innerHTML = `<span><strong>${view.kicker}:</strong> ${view.title}</span><code>${view.file}</code>`;
+      directLinksEl.appendChild(link);
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    selectView(initialHash || 'master');
+  </script>
+</body>
+</html>

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "OutreachFlow — Security Boundaries & Trust Model",
-    "output": "docs/architecture/security-boundaries.html",
+    "title": "OutreachFlow — Security & Trust Boundaries",
+    "output": "docs/architecture/outreachflow-security.html",
     "quality_profile": "showcase"
   },
   "components": [

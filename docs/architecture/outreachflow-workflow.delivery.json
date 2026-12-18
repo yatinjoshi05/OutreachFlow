@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8bc85cde-17d6-4d73-bdc1-8ce181536f67",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\mini project\\outreachflow\\docs\\architecture\\source\\outreachflow-workflow.json",
+  "output": "D:\\mini project\\outreachflow\\docs\\architecture\\outreachflow-workflow.html",
+  "specification": {
+    "sha256": "3975f309383149543c5fc9e9ce649b3bb3604ab39cbbaade281013e85559694a",
+    "bytes": 3177
+  },
+  "artifact": {
+    "sha256": "9bc48505d63efa98863ede698d261f4910345b839532c9979920820b6dda37e9",
+    "bytes": 843267
+  }
+}

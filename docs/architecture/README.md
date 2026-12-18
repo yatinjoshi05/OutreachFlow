@@ -1,12 +1,14 @@
-# Architecture Diagrams (Generated with Archify)
+# Interactive Architecture Suite (Powered by Archify 3.2.0)
 
-All diagrams in this directory were generated from source-backed specifications in [`source/`](./source/) using [Archify](https://github.com/tt-a1i/archify).
+All six interactive views in this directory were compiled and verified with [Archify 3.2.0](https://github.com/tt-a1i/archify) (`finalize` passing `validate`, `deliver`, `check`, and `browser-check` with 0 diagnostics) from editable JSON specifications in [`source/`](./source/).
 
-| Diagram | Interactive HTML | Static SVG | Source | Purpose |
-| :--- | :--- | :--- | :--- | :--- |
-| **System Architecture** | [system-architecture.html](./system-architecture.html) | [system-architecture.svg](./system-architecture.svg) | [system-architecture.json](./source/system-architecture.json) | Frontend, REST API, SQLite, Research, AI, and external integrations |
-| **End-to-End GTM Workflow** | [workflow.html](./workflow.html) | [workflow.svg](./workflow.svg) | [workflow.json](./source/workflow.json) | Prospect intake through human approval, delivery, and CRM sync |
-| **AI Research & Personalization** | [ai-pipeline.html](./ai-pipeline.html) | [ai-pipeline.svg](./ai-pipeline.svg) | [ai-pipeline.json](./source/ai-pipeline.json) | SSRF fetcher, 3-way context isolation, evidence map, and validator |
-| **Approval & Delivery Flow** | [delivery-flow.html](./delivery-flow.html) | [delivery-flow.svg](./delivery-flow.svg) | [delivery-flow.json](./source/delivery-flow.json) | Approval gate (`409`), idempotency, Gmail/n8n dispatch, and `failed` handling |
-| **External Integrations** | [integrations.html](./integrations.html) | [integrations.svg](./integrations.svg) | [integrations.json](./source/integrations.json) | NVIDIA NIM, OpenAI fallback, Gmail OAuth2, n8n Cloud, and HubSpot |
-| **Security & Trust Boundaries** | [security-boundaries.html](./security-boundaries.html) | [security-boundaries.svg](./security-boundaries.svg) | [security-boundaries.json](./source/security-boundaries.json) | Implemented SSRF/context/approval guards and disclosed MVP limitations |
+- **Unified Architecture Hub:** [`index.html`](./index.html) ([Live GitHub Pages Hub](https://yatinjoshi05.github.io/OutreachFlow/))
+
+| View | Interactive HTML | Source JSON | Gate Receipt |
+| :--- | :--- | :--- | :--- |
+| **Master Architecture Map** | [outreachflow-master.html](./outreachflow-master.html) | [outreachflow-master.json](./source/outreachflow-master.json) | [finalize-summary](./outreachflow-master.finalize-summary.json) |
+| **View A: GTM Workflow** | [outreachflow-workflow.html](./outreachflow-workflow.html) | [outreachflow-workflow.json](./source/outreachflow-workflow.json) | [finalize-summary](./outreachflow-workflow.finalize-summary.json) |
+| **View B: AI Research & Evidence Dataflow** | [outreachflow-dataflow.html](./outreachflow-dataflow.html) | [outreachflow-dataflow.json](./source/outreachflow-dataflow.json) | [finalize-summary](./outreachflow-dataflow.finalize-summary.json) |
+| **View C: Approval & Delivery Lifecycle** | [outreachflow-lifecycle.html](./outreachflow-lifecycle.html) | [outreachflow-lifecycle.json](./source/outreachflow-lifecycle.json) | [finalize-summary](./outreachflow-lifecycle.finalize-summary.json) |
+| **View D: Integration Architecture** | [outreachflow-integrations.html](./outreachflow-integrations.html) | [outreachflow-integrations.json](./source/outreachflow-integrations.json) | [finalize-summary](./outreachflow-integrations.finalize-summary.json) |
+| **View E: Security & Trust Boundaries** | [outreachflow-security.html](./outreachflow-security.html) | [outreachflow-security.json](./source/outreachflow-security.json) | [finalize-summary](./outreachflow-security.finalize-summary.json) |
